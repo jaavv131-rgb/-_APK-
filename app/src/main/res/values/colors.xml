@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="syrian_green">#FF007A3D</color>
+    <color name="syrian_green_dark">#FF00562B</color>
+    <color name="syrian_red">#FFCE1126</color>
+    <color name="syrian_black">#FF0D1110</color>
+    <color name="syrian_white">#FFFFFFFF</color>
+    <color name="syrian_off_white">#FFF7F9F7</color>
+</resources>

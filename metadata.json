@@ -1,0 +1,6 @@
+{
+  "name": "تورة AI",
+  "description": "تورة AI — منصة رقمية وذكاء اصطناعي سورية متكاملة بهوية العلم السوري الجديد ومدرج بصرى الشام، تضم المحادثات، المساعد الذكي بثلاثة نماذج، مختبر البرمجة، استوديو الصور، والمساحة الاجتماعية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

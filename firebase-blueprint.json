@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile containing PII isolated to the account owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "Account email address (private PII)." },
+        "phoneNumber": { "type": "string", "description": "User phone number with country code (private PII)." },
+        "termsAccepted": { "type": "boolean", "description": "Whether user accepted Terms of Use." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "governorate": { "type": "string", "description": "Detected or selected Syrian governorate." },
+        "membershipCode": { "type": "string", "description": "Unique THAWRA PLUS PERMANENT display membership code." },
+        "bio": { "type": "string", "description": "User bio." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of account creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last profile update." }
+      },
+      "required": ["userId", "displayName", "membershipCode", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public directory profile without PII for social discovery and chats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "handle": { "type": "string", "description": "Public @handle." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "bio": { "type": "string", "description": "Public bio." },
+        "governorate": { "type": "string", "description": "Governorate label." },
+        "followersCount": { "type": "integer", "description": "Follower count." },
+        "followingCount": { "type": "integer", "description": "Following count." },
+        "online": { "type": "boolean", "description": "Online presence indicator." },
+        "publicDirectory": { "type": "boolean", "description": "Public directory listing flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "displayName", "handle", "followersCount", "followingCount", "online", "publicDirectory", "createdAt", "updatedAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Follow edge between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "UID of the follower." },
+        "targetId": { "type": "string", "description": "UID of the followed user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["followerId", "targetId", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string", "description": "UID of thread creator." },
+        "title": { "type": "string", "description": "Conversation title." },
+        "peerName": { "type": "string", "description": "Peer display name." },
+        "peerPhotoUrl": { "type": "string", "description": "Peer avatar URL." },
+        "peerOnline": { "type": "boolean", "description": "Peer online indicator." },
+        "participantIds": { "type": "array", "description": "Bounded list of participant UIDs (1-10)." },
+        "lastMessage": { "type": "string", "description": "Preview of latest message." },
+        "lastSenderId": { "type": "string", "description": "UID of last sender." },
+        "unreadCount": { "type": "integer", "description": "Unread message count." },
+        "wallpaperRegion": { "type": "string", "description": "Geographic wallpaper key." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["createdBy", "title", "participantIds", "lastMessage", "lastSenderId", "unreadCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "description": "UID of message sender." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "participantIds": { "type": "array", "description": "Denormalized participant UIDs from parent chat." },
+        "text": { "type": "string", "description": "Message text body." },
+        "attachmentType": { "type": "string", "enum": ["NONE", "IMAGE", "FILE"], "description": "Attachment kind." },
+        "attachmentName": { "type": "string", "description": "File or image name." },
+        "attachmentPreview": { "type": "string", "description": "Compact base64 thumbnail or metadata URI." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["senderId", "senderName", "participantIds", "text", "attachmentType", "createdAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Community post in THAWRA PLUS Social Hub.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Author UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "authorPhotoUrl": { "type": "string", "description": "Author avatar URL." },
+        "governorate": { "type": "string", "description": "Author governorate tag." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Feed visibility." },
+        "content": { "type": "string", "description": "Post text content." },
+        "imagePreviewBase64": { "type": "string", "description": "Optional compressed image base64." },
+        "likesCount": { "type": "integer", "description": "Like counter." },
+        "commentsCount": { "type": "integer", "description": "Comment counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["authorId", "authorName", "visibility", "content", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like record on a social post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of liking user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Parent post ID." },
+        "authorId": { "type": "string", "description": "Comment author UID." },
+        "authorName": { "type": "string", "description": "Comment author name." },
+        "authorPhotoUrl": { "type": "string", "description": "Comment author photo URL." },
+        "text": { "type": "string", "description": "Comment text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Technical support request submitted by a user.",
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string", "description": "Auto-generated ticket identifier." },
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "userName": { "type": "string", "description": "Submitter name." },
+        "userEmail": { "type": "string", "description": "Submitter email or phone contact." },
+        "title": { "type": "string", "description": "Issue title." },
+        "description": { "type": "string", "description": "Detailed problem description." },
+        "attachmentPreviewBase64": { "type": "string", "description": "Optional compressed screenshot attachment." },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"], "description": "Ticket status." },
+        "repliesCount": { "type": "integer", "description": "Reply count." },
+        "lastReplyPreview": { "type": "string", "description": "Latest reply summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["ticketNumber", "userId", "userName", "title", "description", "status", "repliesCount", "createdAt", "updatedAt"]
+    },
+    "SupportReply": {
+      "title": "SupportReply",
+      "description": "Reply message inside a support ticket thread.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "description": "Parent support ticket ID." },
+        "ticketOwnerId": { "type": "string", "description": "Denormalized ticket owner UID." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "senderRole": { "type": "string", "enum": ["USER", "SUPPORT"], "description": "Sender role." },
+        "message": { "type": "string", "description": "Reply text message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["ticketId", "ticketOwnerId", "senderId", "senderName", "senderRole", "message", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Centralized developer-managed platform configuration for trial, payment methods, pricing, and AI models.",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["updatedAt"]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "Server-verified subscription record per user controlled exclusively by the developer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Subscriber Firebase Auth UID." },
+        "userName": { "type": "string", "description": "Subscriber display name." },
+        "userEmail": { "type": "string", "description": "Subscriber email." },
+        "planType": { "type": "string", "enum": ["FREE", "WEEKLY", "MONTHLY", "YEARLY"], "description": "Plan type." },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "REVOKED", "NONE"], "description": "Subscription status." },
+        "sourceRequestId": { "type": "string", "description": "Associated payment request ID if applicable." },
+        "grantedBy": { "type": "string", "description": "Developer email/UID who activated or updated this subscription." },
+        "startAt": { "type": "string", "format": "date-time", "description": "Server timestamp when subscription started." },
+        "endAt": { "type": "string", "format": "date-time", "description": "Timestamp when subscription expires." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last modification." }
+      },
+      "required": ["userId", "planType", "status", "startAt", "endAt", "updatedAt"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Payment verification request submitted by a user and reviewed by the developer.",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "description": "Human-readable code THW-PAY-XXXXXX." },
+        "userId": { "type": "string", "description": "Submitter Firebase Auth UID." },
+        "userName": { "type": "string", "description": "Submitter name." },
+        "userEmail": { "type": "string", "description": "Submitter email." },
+        "paymentMethod": { "type": "string", "enum": ["SHAM_CASH", "SYRIATEL_CASH", "MTN_CASH"], "description": "Payment method." },
+        "planDuration": { "type": "string", "enum": ["WEEKLY", "MONTHLY", "YEARLY"], "description": "Requested plan duration." },
+        "amountSyp": { "type": "integer", "description": "Paid amount in New Syrian Pounds (ل.س)." },
+        "transactionRef": { "type": "string", "description": "Transfer transaction reference number." },
+        "proofImageBase64": { "type": "string", "description": "Compressed transfer proof screenshot." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "EXPIRED"], "description": "Review status." },
+        "reviewNote": { "type": "string", "description": "Optional developer note or rejection reason." },
+        "reviewedBy": { "type": "string", "description": "Developer email/UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["requestCode", "userId", "userName", "paymentMethod", "planDuration", "amountSyp", "transactionRef", "status", "createdAt", "updatedAt"]
+    },
+    "SubscriptionHistoryItem": {
+      "title": "SubscriptionHistoryItem",
+      "description": "Audit log of subscription activations, renewals, expirations, and revocations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User UID." },
+        "planDuration": { "type": "string", "enum": ["WEEKLY", "MONTHLY", "YEARLY", "FREE"], "description": "Plan tier." },
+        "amountSyp": { "type": "integer", "description": "Amount in SYP." },
+        "paymentMethod": { "type": "string", "description": "Payment gateway or ADMIN_GRANT." },
+        "status": { "type": "string", "enum": ["APPROVED", "REJECTED", "EXPIRED", "REVOKED"], "description": "Outcome." },
+        "note": { "type": "string", "description": "Summary note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "planDuration", "amountSyp", "paymentMethod", "status", "createdAt"]
+    },
+    "DeveloperNotification": {
+      "title": "DeveloperNotification",
+      "description": "Private developer-only alert feed for new users, subscription requests, and payments.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["NEW_USER", "NEW_SUBSCRIPTION_REQUEST", "NEW_PAYMENT", "PAYMENT_APPROVED", "PAYMENT_REJECTED", "SUBSCRIPTION_ACTIVATED", "SUBSCRIPTION_EXPIRED", "PAYMENT_ISSUE"], "description": "Alert category." },
+        "userId": { "type": "string", "description": "Related user UID." },
+        "userName": { "type": "string", "description": "Related user display name." },
+        "userEmail": { "type": "string", "description": "Related user email." },
+        "paymentMethod": { "type": "string", "description": "Payment method if relevant." },
+        "amountSyp": { "type": "integer", "description": "Amount in SYP if relevant." },
+        "planDuration": { "type": "string", "description": "Plan duration if relevant." },
+        "requestCode": { "type": "string", "description": "Payment request code if relevant." },
+        "message": { "type": "string", "description": "Notification body." },
+        "read": { "type": "boolean", "description": "Whether developer has read this alert." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["type", "userId", "userName", "message", "read", "createdAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable developer administrative audit trail.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "description": "Developer email." },
+        "action": { "type": "string", "description": "Action identifier." },
+        "targetId": { "type": "string", "description": "Target user or document ID." },
+        "details": { "type": "string", "description": "Human-readable summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["actorEmail", "action", "targetId", "details", "createdAt"]
+    },
+    "ApkRelease": {
+      "title": "ApkRelease",
+      "description": "Official Android APK version record with SHA-256 integrity hash and changelog.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string", "description": "Semantic version e.g. 1.0." },
+        "versionCode": { "type": "integer", "description": "Integer Android versionCode." },
+        "fileName": { "type": "string", "description": "APK filename." },
+        "fileSizeBytes": { "type": "integer", "description": "Exact byte size of APK." },
+        "sha256": { "type": "string", "description": "Lowercase hex SHA-256 checksum." },
+        "downloadUrl": { "type": "string", "description": "HTTPS or relative download endpoint URL." },
+        "releaseNotesAr": { "type": "string", "description": "Arabic changelog." },
+        "releaseNotesEn": { "type": "string", "description": "English changelog." },
+        "isLatest": { "type": "boolean", "description": "Whether this release is the active download." },
+        "publishedBy": { "type": "string", "description": "Developer email." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["versionName", "versionCode", "sha256", "downloadUrl", "isLatest", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Notifications sent by the developer to specific users or all users.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string", "description": "Target UID or 'ALL' for broadcast." },
+        "title": { "type": "string", "description": "Notification title." },
+        "message": { "type": "string", "description": "Notification body." },
+        "senderEmail": { "type": "string", "description": "Developer email." },
+        "readBy": { "type": "array", "description": "UIDs that read this notification." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["targetUserId", "title", "message", "createdAt"]
+    },
+    "SystemErrorLog": {
+      "title": "SystemErrorLog",
+      "description": "Diagnostic error log observable by the developer.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "description": "WEB or ANDROID." },
+        "userId": { "type": "string", "description": "Optional UID." },
+        "message": { "type": "string", "description": "Error summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["source", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only private user account records (also readable by developer)."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public directory profiles for social and chat discovery."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "User follow relationships keyed by followerId_targetId."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "User chat threads scoped to participantIds."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a chat thread with denormalized participantIds."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Community social posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Post like records keyed by userId."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on social posts."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Owner-scoped support tickets."
+    },
+    "/support_tickets/{ticketId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/SupportReply" },
+      "description": "Replies under a support ticket."
+    },
+    "/app_config/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Platform trial, payment methods, pricing, AI models, site info, and public APK release pointer."
+    },
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/UserSubscription" },
+      "description": "Developer-managed user subscription statuses."
+    },
+    "/subscription_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRequest" },
+      "description": "User payment proof submissions for developer verification."
+    },
+    "/subscription_history/{entryId}": {
+      "schema": { "$ref": "#/entities/SubscriptionHistoryItem" },
+      "description": "Subscription activity history."
+    },
+    "/developer_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/DeveloperNotification" },
+      "description": "Developer-only notifications feed."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable developer audit trail."
+    },
+    "/apk_releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/ApkRelease" },
+      "description": "Publicly readable Android APK version history managed by developer."
+    },
+    "/user_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Developer-issued notifications for users."
+    },
+    "/system_error_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SystemErrorLog" },
+      "description": "Developer-only system error & operation logs."
+    }
+  }
+}

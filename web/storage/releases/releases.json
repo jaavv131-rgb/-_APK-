@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rel_v1_0",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "packageName": "com.aistudio.thawraplus.syqrmz",
+    "fileName": "thawra-plus-v1.0.apk",
+    "fileSizeBytes": 35198889,
+    "fileSizeReadable": "33.6 MB",
+    "sha256": "f9ecd75878abfaf9210e4e660e0a1bbd24a214f4e850f0b24a13751b3a721730",
+    "downloadUrl": "/downloads/thawra-plus-v1.0.apk",
+    "releaseNotesAr": "الإصدار الرسمي من تطبيق تورة AI: الاسم والهوية الجديدة مع العلم السوري ومدرج بصرى الشام، نظام الدخول الموحّد بثلاث طرق (البريد الإلكتروني، OTP الهاتف، وGoogle) مع ربط الحسابات، ثلاثة نماذج ذكاء اصطناعي (THAWRA / PRO / PLUS)، توليد الصور والملفات، والربط الفوري مع الموقع الرسمي.",
+    "releaseNotesEn": "Official تورة AI v1.0 release: Updated تورة AI branding, unified 3-method authentication (Email, Phone OTP, Google Sign-In) with account linking, 3 AI tiers (THAWRA / PRO / PLUS), AI image & document export, and live web sync.",
+    "minAndroidVersion": "Android 8.0+",
+    "updatedAt": "2026-12-07T08:20:00Z",
+    "isLatest": true
+  }
+]
